@@ -45,7 +45,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/notify.sh"
 
 OWNER="${OWNER:-effective-security}"
-read -r -a REPOS <<< "${REPOS:-xlog x xdb metrics xpki porto gogentic protoc-gen-go}"
+read -r -a REPOS <<< "${REPOS:-xlog x xdb metrics xpki porto gogentic protoc-gen-go kubeca}"
 BASE_BRANCH="${BASE_BRANCH:-main}"
 CHECK="${CHECK-make all}"
 CI_TIMEOUT="${CI_TIMEOUT:-90}"
@@ -351,7 +351,10 @@ train_repo() {  # $1 repo
   land "$repo" "$pr"
 }
 
-if [[ -n ${START_FROM:-} && " ${REPOS[*]} " != *" $START_FROM "* ]]; then
+START_FROM="${START_FROM:-}"
+START_FROM="${START_FROM#"${START_FROM%%[![:space:]]*}"}"
+START_FROM="${START_FROM%"${START_FROM##*[![:space:]]}"}"
+if [[ -n $START_FROM && " ${REPOS[*]} " != *" $START_FROM "* ]]; then
   echo "START_FROM=$START_FROM is not one of: ${REPOS[*]}" >&2
   exit 2
 fi
