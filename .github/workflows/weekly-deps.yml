@@ -71,7 +71,7 @@ jobs:
           GIT_COMMITTER_NAME: deps-bot
           GIT_COMMITTER_EMAIL: deps-bot@users.noreply.github.com
           OWNER: effective-security
-          REPOS: "xlog x xdb metrics xpki porto gogentic protoc-gen-go" # upstream first!
+          REPOS: "xlog x xdb metrics xpki porto gogentic protoc-gen-go kubeca" # upstream first!
           MERGE_ADMIN: "1" # the repos require an approving review; the bot cannot approve its own PR
           # With MERGE_ADMIN "0" the train asks APPROVERS for a review, notifies, and waits
           APPROVERS: ${{ vars.APPROVERS }} # comma-separated GitHub users, not the token's user
